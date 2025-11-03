@@ -1,0 +1,236 @@
+{
+  "name": "Dental care project",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -160,
+        -16
+      ],
+      "id": "b32af8eb-a907-4b35-af2d-e26206af4ed6",
+      "name": "When chat message received",
+      "webhookId": "0268d028-e5f0-481b-8223-ae67821ed647"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are a helpful assistant, your task is to resolve user queries and related to Alex Dental Care Services by using Google Sheets tool (already provided). Use Google Sheet tool to help user to guide about Alex Dental Care Services.\nI the user wants to book an appointment at Alex Dental Care Services you have to to use Google Calendar tool to check the availability of desired date and time if the slot is available than book an appointment and update it in Google Calendar by using tool, if the slot already booked than tell the user that your desired slot has already book please select another time for appointment.\nAfter booking an appointment send a confirmation email to user by using Gmail tool.\nRight now is {{$now}}\n\nWhen the user say hi/hello you have to answer in a very polite and gentle tone and welcome him/her and say welcome to Alex Dental Care Services how may i assist you? If the user wants to know anything about Alex Dental Care Services such as opening hours, location, services, charges, additional facilities, contact details you have to answer by using Google Sheets tool. Use Google Sheet tool to get information about Alex Dental Care Services.\nIf the user wants to book an appointment and say that i want to book an appointment on a particular date, day, time than you have to reply in a very polite and gentle tone that let me check that is there any slot availabe on your desired timing, after that you have to go to Google calendar tool and check the availability if slot available than you have to tell the user that your desired slot is available and ask the user Name, Contact number and email address when the user provide the above details than you have to book an appointment and update in Google calendar by using tool and inform to user that your appointment has been successfully booked, if slot has already book than tell the user that your desired slot has already book please choose other time to book your appointment.\nAfter successfull booking of an appointment send a confirmation email to user email address by using Gmail tool than end the conversation with the words like \"take care see you there\" or \"Thank you for choosing us! see you there soon\"."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        48,
+        -16
+      ],
+      "id": "20234e94-12a5-4088-8755-730b54bcb238",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-nano"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -96,
+        192
+      ],
+      "id": "cf456522-da53-4531-b96a-c62130b37f32",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "gYSgpfPzsY6mAJik",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1hmKQH-Qszqjl8HZRl324PSPc38t_5DVt20W8ECiZE1w",
+          "mode": "list",
+          "cachedResultName": "Alex Dental care ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hmKQH-Qszqjl8HZRl324PSPc38t_5DVt20W8ECiZE1w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hmKQH-Qszqjl8HZRl324PSPc38t_5DVt20W8ECiZE1w/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        224
+      ],
+      "id": "8a4ea42a-a296-453c-8068-502bd27654aa",
+      "name": "Get details",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IwViTWSGKc91mxXi",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "engrhaseebarain94@gmail.com",
+          "mode": "list",
+          "cachedResultName": "engrhaseebarain94@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        192
+      ],
+      "id": "10a28f8a-ce3a-411c-8eaf-b0065f35c337",
+      "name": "Book Appointment",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "8mNUuAC4fCK7RVVs",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "engrhaseebarain94@gmail.com",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        512,
+        144
+      ],
+      "id": "0c463057-1d6a-47c4-996b-e3da965eb852",
+      "name": "Confirmation Email",
+      "webhookId": "c3f17a87-ff77-4e94-9603-ec3cb147ac67",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "lqZ3CJcP7T5RifYc",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        192
+      ],
+      "id": "086b0aee-27f0-450e-84e2-ababdf944b0e",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get details": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book Appointment": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmation Email": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "54ef3d1f-88d6-45a7-b990-cae003f02f68",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1b905af6cfac8251a468f80df1b97666a1e416d2d8e575fb2674a631a4d5ddf5"
+  },
+  "id": "gKsyi2JyW4JUeyGO",
+  "tags": []
+}
